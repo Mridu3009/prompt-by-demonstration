@@ -1,5 +1,5 @@
 # Prompt by Demonstration
-
+https://prompt-by-demonstration.vercel.app/
 A local visual prompt-engineering workspace. You mark regions on a reference image, describe what should happen in each one, and the app writes a prompt from those marks.
 
 The prompt is produced in the browser by rules in `src/lib/generatePrompt.ts`. There is no account, database, or API key.
