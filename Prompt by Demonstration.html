@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://localhost:5173/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
+injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;</script>
+
+    <script type="module" src="./Prompt by Demonstration_files/client"></script>
+
+    
+    <link rel="icon" type="image/svg+xml" href="http://localhost:5173/favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt by Demonstration</title>
+  <style type="text/css" data-vite-dev-id="C:/Users/hp/Desktop/stanford portfolio/prompt by demonstration/src/index.css">:root {
+  --bg: #efe8dc;
+  --paper: #fbf7f1;
+  --paper-2: #f7f1e8;
+  --ink: #1e1a16;
+  --muted: #655d54;
+  --line: #e3d8c8;
+  --line-strong: #cbbba6;
+  --accent: #1f6f64;
+  --accent-soft: #e5f3f0;
+  --accent-ink: #f4fbf9;
+  --mark-default: #c4491d;
+  --danger: #8d2f2f;
+  --radius: 16px;
+  --shadow: 0 16px 40px rgba(70, 48, 22, 0.06);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Code", "Segoe UI Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+  font: 15px/1.5 var(--sans);
+  color: var(--ink);
+  background:
+    radial-gradient(900px 420px at 0% -10%, rgba(31, 111, 100, 0.12), transparent 55%),
+    var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+
+.btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: white;
+  color: var(--ink);
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #18584f;
+  border-color: #18584f;
+}
+
+.btn-danger {
+  color: var(--danger);
+  border-color: #e4c4c0;
+  background: #fff8f7;
+}
+
+.seg-btn {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: white;
+  color: var(--ink);
+}
+
+.seg-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn:focus-visible,
+.seg-btn:focus-visible,
+.region-pick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hint {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.panel {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  flex: none;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-warn {
+  background: #fbf1e4;
+  color: #6d3b12;
+}
+
+@media (max-width: 720px) {
+  :root {
+    font-size: 16px;
+  }
+
+  .btn,
+  .seg-btn {
+    min-height: 44px;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/hp/Desktop/stanford portfolio/prompt by demonstration/src/components/GeneratedPrompt.css">.prompt-panel .hint {
+  margin-top: 0;
+}
+
+.prompt-text {
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  min-height: 220px;
+}
+
+.prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rules {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.rules summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.rules ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.rules li + li {
+  margin-top: 6px;
+}
+
+.warning {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fbf1e4;
+  color: #6d3b12;
+  font-size: 0.9rem;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/hp/Desktop/stanford portfolio/prompt by demonstration/src/components/ImageUpload.css">.upload-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.upload-empty {
+  padding: 28px 22px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, rgba(31, 111, 100, 0.05), transparent 90%),
+    var(--paper);
+}
+
+.upload-empty h2 {
+  margin: 4px 0 8px;
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+.upload-empty p:last-of-type {
+  max-width: 46rem;
+  color: var(--muted);
+}
+
+.upload-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.upload-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.upload-name {
+  margin: 0;
+  font-weight: 650;
+  word-break: break-word;
+}
+
+.upload-meta {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 640px) {
+  .upload-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/hp/Desktop/stanford portfolio/prompt by demonstration/src/components/InstructionInput.css">.region-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 180px;
+  overflow: auto;
+}
+
+.region-pick {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: inherit;
+}
+
+.region-pick[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  flex: none;
+}
+
+.region-pick-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.region-pick-title {
+  font-weight: 650;
+  font-size: 0.92rem;
+}
+
+.region-pick-meta {
+  color: var(--muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.instruction-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.operation-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.measure {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.empty-copy {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+.field-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 6px;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.field-label span {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 72px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: white;
+  color: var(--ink);
+}
+
+textarea:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/hp/Desktop/stanford portfolio/prompt by demonstration/src/components/SelectionCanvas.css">.canvas-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.canvas-scroll {
+  max-height: min(72vh, 820px);
+  min-height: 240px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(45deg, #e7e0d6 25%, transparent 25%),
+    linear-gradient(-45deg, #e7e0d6 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e7e0d6 75%),
+    linear-gradient(-45deg, transparent 75%, #e7e0d6 75%);
+  background-size: 28px 28px;
+  background-position:
+    0 0,
+    0 14px,
+    14px -14px,
+    -14px 0;
+  background-color: #f3eee6;
+}
+
+.canvas-frame {
+  position: relative;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.canvas-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.canvas-overlay {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.canvas-overlay:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.region {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid var(--mark, var(--mark-default));
+  background: color-mix(in srgb, var(--mark, var(--mark-default)) 22%, transparent);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  cursor: move;
+}
+
+.region.is-selected {
+  z-index: 2;
+  background: color-mix(in srgb, var(--mark, var(--mark-default)) 32%, transparent);
+}
+
+.region.is-draft {
+  --mark: var(--mark-default);
+  border-style: dashed;
+  pointer-events: none;
+  cursor: crosshair;
+}
+
+.region-index {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--mark, var(--mark-default));
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+  border-radius: 2px;
+  background: var(--mark, var(--mark-default));
+  box-shadow: 0 0 0 1px rgba(30, 26, 22, 0.35);
+}
+
+.handle-nw {
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  cursor: nwse-resize;
+}
+.handle-ne {
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+  cursor: nesw-resize;
+}
+.handle-sw {
+  bottom: 0;
+  left: 0;
+  transform: translate(-50%, 50%);
+  cursor: nesw-resize;
+}
+.handle-se {
+  right: 0;
+  bottom: 0;
+  transform: translate(50%, 50%);
+  cursor: nwse-resize;
+}
+
+.canvas-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/hp/Desktop/stanford portfolio/prompt by demonstration/src/components/Toolbar.css">.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+}
+
+.tool-group,
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.tool-group-end {
+  margin-left: auto;
+}
+
+.zoom-readout {
+  min-width: 3.2rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.choice {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.choice legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.toolbar-hints {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 720px) {
+  .tool-group-end {
+    margin-left: 0;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/hp/Desktop/stanford portfolio/prompt by demonstration/src/App.css">.app {
+  width: min(1180px, calc(100% - 28px));
+  margin: 22px auto 40px;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.lede {
+  max-width: 38rem;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.steps li span {
+  width: 1.4rem;
+  height: 1.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: white;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.steps li[aria-current="step"] {
+  background: var(--ink);
+  color: #fbf7f1;
+}
+
+.steps li[aria-current="step"] span {
+  background: var(--accent);
+  color: white;
+}
+
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: #fffaf3;
+}
+
+.banner p {
+  margin: 0;
+}
+
+.banner-error {
+  background: #fff6f5;
+  border-color: #e4c4c0;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.stage.is-dropping .upload-empty,
+.stage.is-dropping .canvas-scroll {
+  border-color: var(--accent);
+}
+
+.drop-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius);
+  background: rgba(251, 247, 241, 0.88);
+  color: var(--accent);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.colophon {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 980px) {
+  .masthead,
+  .banner {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+</style></head>
+  <body>
+    <div id="root"><div class="app"><header class="masthead"><div><p class="eyebrow">HCI prototype · runs in the browser</p><h1>Prompt by Demonstration</h1><p class="lede">Mark what should change, describe it on the picture, and read the prompt those marks imply.</p></div><ol class="steps"><li aria-current="step"><span>1</span>Upload</li><li><span>2</span>Mark</li><li><span>3</span>Instruct</li><li><span>4</span>Prompt</li></ol></header><div class="toolbar" role="toolbar" aria-label="Workspace tools"><div class="toolbar-row"><div class="tool-group"><button type="button" class="btn" disabled="" title="Undo (Ctrl+Z)">Undo</button><button type="button" class="btn" disabled="" title="Redo (Ctrl+Shift+Z)">Redo</button></div><div class="tool-group"><button type="button" class="btn" disabled="" title="Delete (Delete)">Delete mark</button><button type="button" class="btn" disabled="">Clear marks</button></div><div class="tool-group" aria-label="Zoom"><button type="button" class="btn">−</button><span class="zoom-readout">100%</span><button type="button" class="btn">+</button><button type="button" class="btn" disabled="">Fit</button></div><div class="tool-group"><button type="button" class="btn">Sample image</button><button type="button" class="btn" disabled="">Reset</button></div></div><div class="toolbar-row"><fieldset class="choice"><legend>Prompt length</legend><div class="seg"><button type="button" class="seg-btn" aria-pressed="false">Concise</button><button type="button" class="seg-btn" aria-pressed="true">Detailed</button></div></fieldset><fieldset class="choice"><legend>Medium</legend><div class="seg"><button type="button" class="seg-btn" aria-pressed="true">Match image</button><button type="button" class="seg-btn" aria-pressed="false">Photo</button><button type="button" class="seg-btn" aria-pressed="false">Illustration</button><button type="button" class="seg-btn" aria-pressed="false">Cinematic</button></div></fieldset><div class="tool-group tool-group-end"><button type="button" class="btn btn-primary">Copy</button><button type="button" class="btn">Download</button></div></div><p class="toolbar-hints">Ctrl+Z undoes a mark. Delete removes the selected mark. Esc clears the selection. Undo covers marks and their instructions, not the scene note.</p></div><main class="workspace"><section class="stage"><div class="upload"><input class="upload-input" accept="image/*" type="file"><div class="upload-empty"><p class="eyebrow">Step 1</p><h2>Start from a reference image</h2><p>Drop a picture on this panel, or choose a file. You can also open a sample landscape and mark it immediately.</p><div class="upload-actions"><button type="button" class="btn btn-primary">Choose image</button><button type="button" class="btn">Load sample landscape</button></div></div></div></section><div class="inspector"><section class="panel" aria-labelledby="instruction-heading"><div class="panel-heading"><div><p class="eyebrow">Step 3</p><h2 id="instruction-heading">Instruction</h2></div></div><p class="empty-copy">Draw a mark on the image. The instruction you write for that mark becomes part of the prompt.</p><label class="field-label" for="scene-note">Scene note <span>optional, applies to the whole image</span></label><textarea id="scene-note" rows="2" placeholder="Example: keep the afternoon light consistent"></textarea></section><section class="panel prompt-panel" aria-labelledby="prompt-heading"><div class="panel-heading"><div><p class="eyebrow">Step 4</p><h2 id="prompt-heading">Generated prompt</h2></div><span class="badge">Synced with marks</span></div><p class="hint">Built by local rules from your marks. Edit the text if you want, then copy it into any image model. Regenerate replaces your edits with a fresh reading of the marks.</p><textarea class="prompt-text" aria-label="Generated prompt" rows="12" spellcheck="true">Upload a reference image, mark the areas that should change, and describe each mark. The prompt will be written from those demonstrations.</textarea><div class="prompt-actions"><button type="button" class="btn btn-primary">Copy prompt</button><button type="button" class="btn">Download .txt</button><button type="button" class="btn" disabled="">Regenerate</button></div><details class="rules"><summary>How this prompt was built</summary><ul><li><strong>Waiting for an image.</strong> Nothing is generated yet, because there is no reference picture.</li></ul></details></section></div></main><footer class="colophon">The picture stays on this computer. Prompt text is assembled from the marks by a small set of rules in <code>src/lib/generatePrompt.ts</code>.</footer></div></div>
+    <script type="module" src="./Prompt by Demonstration_files/main.tsx"></script>
+  
+
+</body></html>

@@ -1,0 +1,47 @@
+.prompt-panel .hint {
+  margin-top: 0;
+}
+
+.prompt-text {
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  min-height: 220px;
+}
+
+.prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rules {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.rules summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.rules ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.rules li + li {
+  margin-top: 6px;
+}
+
+.warning {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fbf1e4;
+  color: #6d3b12;
+  font-size: 0.9rem;
+}
